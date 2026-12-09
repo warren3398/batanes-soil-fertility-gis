@@ -22,10 +22,6 @@ app.mount("/assets", StaticFiles(directory=Path(__file__).resolve().parents[1] /
 def website():
     return FileResponse(Path(__file__).resolve().parents[1] / "index.html")
 
-@app.get("/records.html", include_in_schema=False)
-def sample_records():
-    return FileResponse(Path(__file__).resolve().parents[1] / "records.html")
-
 @app.get("/health")
 def health(): return {"status":"ok","method":"ordinary_kriging","boundaries":"r2_catalog"}
 def loadshape(b,folder):
